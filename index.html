@@ -205,7 +205,7 @@
       <label class="flabel">কোন নম্বরে নেবেন</label>
       <input id="wd-number" class="field" type="tel" inputmode="numeric" maxlength="11"
              placeholder="01XXXXXXXXX">
-      <button class="main" id="withdraw-btn">💸 উইথড্র আবেদন করুন</button>
+      <button class="main" id="withdraw-btn">🔒 উইথড্র লক আছে</button>
       <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
@@ -264,6 +264,18 @@
   document.getElementById('wd-refs-label').textContent =
     Math.min(wdRefs, 3).toLocaleString('bn-BD') + ' / ৩';
   document.getElementById('wd-refs-bar').style.width = Math.min(wdRefs / 3 * 100, 100) + '%';
+  const wdUnlocked = wdPts >= 2000 && wdRefs >= 3;
+  const wdBtn = document.getElementById('withdraw-btn');
+  ['wd-method','wd-amount','wd-number'].forEach(id => {
+    document.getElementById(id).disabled = !wdUnlocked;
+  });
+  if (wdUnlocked) {
+    wdBtn.textContent = '💸 উইথড্র আবেদন করুন';
+  } else {
+    wdBtn.disabled = true;
+    document.getElementById('withdraw-status').textContent =
+      '🔒 ২০ টাকা (২,০০০ পয়েন্ট) ও ৩ জন সক্রিয় রেফারেল হলেই উইথড্র খুলবে।';
+  }
   document.querySelectorAll('.method').forEach(m => {
     m.addEventListener('click', () => {
       document.querySelectorAll('.method').forEach(x => x.classList.remove('selected'));
