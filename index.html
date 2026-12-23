@@ -90,6 +90,11 @@
   .mic { width:30px; height:30px; border-radius:50%; color:#fff; display:flex; align-items:center;
          justify-content:center; font-size:14px; font-weight:800; }
   .mic.bkash { background:#e2136e; } .mic.nagad { background:#f6921e; }
+  .flabel { display:block; font-size:13px; font-weight:600; color:#40564a; margin:12px 0 6px; }
+  .flabel:first-of-type { margin-top:0; }
+  .field { width:100%; padding:13px 14px; border:2px solid #e2ece5; border-radius:12px;
+           font-size:15px; background:#fff; color:#12261b; outline:none; }
+  .field:focus { border-color:#0a7a45; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
             display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
@@ -188,10 +193,24 @@
     </div>
     <div class="section">
       <h2>পেমেন্ট মাধ্যম</h2>
-      <div class="methods">
-        <div class="method selected" data-method="বিকাশ"><span class="mic bkash">বি</span>বিকাশ</div>
-        <div class="method" data-method="নগদ"><span class="mic nagad">ন</span>নগদ</div>
-      </div>
+      <label class="flabel">মাধ্যম বেছে নিন</label>
+      <select id="wd-method" class="field">
+        <option value="">Select করুন</option>
+        <option value="বিকাশ">বিকাশ</option>
+        <option value="নগদ">নগদ</option>
+      </select>
+      <label class="flabel">কত টাকা তুলবেন</label>
+      <select id="wd-amount" class="field">
+        <option value="">Select করুন</option>
+        <option value="20">২০ টাকা (২,০০০ পয়েন্ট)</option>
+        <option value="50">৫০ টাকা (৫,০০০ পয়েন্ট)</option>
+        <option value="100">১০০ টাকা (১০,০০০ পয়েন্ট)</option>
+        <option value="200">২০০ টাকা (২০,০০০ পয়েন্ট)</option>
+        <option value="500">৫০০ টাকা (৫০,০০০ পয়েন্ট)</option>
+      </select>
+      <label class="flabel">কোন নম্বরে নেবেন</label>
+      <input id="wd-number" class="field" type="tel" inputmode="numeric" maxlength="11"
+             placeholder="01XXXXXXXXX">
       <button class="main" id="withdraw-btn">💸 উইথড্র আবেদন করুন</button>
       <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
@@ -308,8 +327,16 @@
   });
 
   document.getElementById('withdraw-btn').addEventListener('click', () => {
-    try { tg.sendData(JSON.stringify({action:'withdraw_request', uid:uid})); } catch(e) {}
-    document.getElementById('withdraw-status').textContent = '✅ আবেদন পাঠানো হয়েছে, বটে বিস্তারিত দেখুন।';
+    const method = document.getElementById('wd-method').value;
+    const amount = document.getElementById('wd-amount').value;
+    const number = document.getElementById('wd-number').value.trim();
+    const st = document.getElementById('withdraw-status');
+    if (!method) { st.textContent = '⚠️ আগে পেমেন্ট মাধ্যম বেছে নিন।'; return; }
+    if (!amount) { st.textContent = '⚠️ কত টাকা তুলবেন বেছে নিন।'; return; }
+    if (!/^01[3-9]\d{8}$/.test(number)) { st.textContent = '⚠️ সঠিক ১১ সংখ্যার নম্বর দিন।'; return; }
+    try { tg.sendData(JSON.stringify({action:'withdraw_request', uid:uid,
+      method:method, amount:parseInt(amount,10), number:number})); } catch(e) {}
+    st.textContent = '✅ আবেদন পাঠানো হয়েছে, বটে ফলাফল দেখুন।';
   });
 </script>
 </body>
