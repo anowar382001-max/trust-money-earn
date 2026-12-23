@@ -436,13 +436,27 @@
     b.disabled = true;
     const startedAt = Date.now();
     st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
+    let ov = document.getElementById('ad-timer');
+    if (!ov) {
+      ov = document.createElement('div'); ov.id = 'ad-timer';
+      ov.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);' +
+        'z-index:2147483647;background:rgba(7,94,54,.95);color:#fff;padding:8px 18px;' +
+        'border-radius:999px;font-weight:700;font-size:15px;pointer-events:none;' +
+        'box-shadow:0 4px 14px rgba(0,0,0,.35)';
+      document.body.appendChild(ov);
+    }
+    ov.style.display = 'block';
     const timer = setInterval(() => {
       const left = 30 - Math.floor((Date.now() - startedAt) / 1000);
-      if (left > 0) b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
-      else clearInterval(timer);
+      if (left > 0) {
+        b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
+        const o = document.getElementById('ad-timer');
+        if (o) o.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড বাকি — বিজ্ঞাপনে চাপ দেবেন না';
+      } else clearInterval(timer);
     }, 250);
     show_12555102({ymid: String(uid || 'guest')}).then(() => {
       clearInterval(timer);
+      const o=document.getElementById('ad-timer'); if(o) o.style.display='none';
       if (Date.now() - startedAt < 30000) {
         st.textContent = '⚠️ পুরো কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
         renderAds();
@@ -461,6 +475,7 @@
       };
     }).catch(() => {
       clearInterval(timer);
+      const o=document.getElementById('ad-timer'); if(o) o.style.display='none';
       st.textContent = '⚠️ এখন বিজ্ঞাপন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।';
       renderAds();
     });
