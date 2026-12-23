@@ -105,6 +105,8 @@
         <div class="bpoints"><span id="balance-points">—</span> পয়েন্ট</div>
         <div class="btaka" id="balance-taka"></div></div>
       <div class="today"><span>📅 আজকের আয়</span><b><span id="today-points">০</span> পয়েন্ট</b></div>
+      <div class="today"><span>🗓️ ১ সপ্তাহের আয়</span><b><span id="week-points">০</span> পয়েন্ট</b></div>
+      <div class="today"><span>📆 ১ মাসের আয়</span><b><span id="month-points">০</span> পয়েন্ট</b></div>
       <div id="status"></div>
     </div>
   </div>
@@ -206,6 +208,10 @@
   let todayPts = parseInt(new URLSearchParams(location.search).get('t'), 10);
   if (!isNaN(todayPts)) document.getElementById('today-points').textContent =
     todayPts.toLocaleString('bn-BD');
+  [['w','week-points'],['m','month-points']].forEach(([k,id]) => {
+    const v = parseInt(new URLSearchParams(location.search).get(k), 10);
+    if (!isNaN(v)) document.getElementById(id).textContent = v.toLocaleString('bn-BD');
+  });
 
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
