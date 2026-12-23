@@ -148,7 +148,7 @@
     </div>
     <div class="section">
       <h2>ℹ️ নিয়ম</h2>
-      <div class="step"><span class="num">•</span><span>প্রতি বারে ৫০ পয়েন্ট, দিনে সর্বোচ্চ ২০ বার</span></div>
+      <div class="step"><span class="num">•</span><span>প্রতি বারে ৩০ পয়েন্ট, দিনে সর্বোচ্চ ২০ বার</span></div>
       <div class="step"><span class="num">•</span><span>১০০ পয়েন্ট = ১ টাকা</span></div>
       <div class="step"><span class="num">•</span><span>উইথড্র কমপক্ষে ৫,০০০ পয়েন্ট (৫০ টাকা)</span></div>
       <div class="step"><span class="num">•</span><span>ভুয়া অ্যাকাউন্ট বা প্রতারণা করলে অ্যাকাউন্ট বন্ধ হবে</span></div>
@@ -194,7 +194,7 @@
       document.getElementById('user-avatar').style.display = 'none';
     }
   }
-  const POINTS_PER_AD = 50;
+  const POINTS_PER_AD = 30;
   let balance = parseInt(new URLSearchParams(location.search).get('p'), 10);
   if (isNaN(balance)) balance = parseInt(localStorage.getItem('tme_balance'), 10);
   function showBalance() {
