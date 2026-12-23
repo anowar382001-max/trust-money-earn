@@ -229,6 +229,8 @@
         <div class="tinfo"><b>বন্ধু ডাকো</b><span>প্রতি বন্ধুতে ৩০০ পয়েন্ট</span></div><span>›</span></div>
       <div class="taskcard" data-goto="withdraw"><div class="tic big-tic">💸</div>
         <div class="tinfo"><b>উইথড্র</b><span>বিকাশ / নগদে টাকা তুলুন</span></div><span>›</span></div>
+      <div class="taskcard" id="channel-card"><div class="tic big-tic">📢</div>
+        <div class="tinfo"><b>আমাদের চ্যানেল</b><span>@TrustMoneyEarn — আপডেট ও পেমেন্টের খবর</span></div><span>›</span></div>
       <div class="taskcard"><div class="tic big-tic">🆘</div>
         <div class="tinfo"><b>সাপোর্ট</b><span>বটে মেসেজ করুন</span></div><span>›</span></div>
     </div>
@@ -478,6 +480,10 @@
   }
   if (!isNaN(balance)) document.getElementById('menu-balance').textContent =
     balance.toLocaleString('bn-BD') + ' পয়েন্ট';
+  document.getElementById('channel-card').addEventListener('click', () => {
+    try { tg.openTelegramLink('https://t.me/TrustMoneyEarn'); }
+    catch(e) { window.open('https://t.me/TrustMoneyEarn', '_blank'); }
+  });
   document.querySelectorAll('[data-claim]').forEach(b => {
     b.addEventListener('click', () => {
       try { tg.sendData(JSON.stringify({action:'claim_task', task:b.dataset.claim, uid:uid, fp:deviceFp})); } catch(e) {}
