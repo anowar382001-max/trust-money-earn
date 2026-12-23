@@ -9,94 +9,198 @@
 <script src="//libtl.com/sdk.js" data-zone="12555102" data-sdk="show_12555102"></script>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: system-ui, -apple-system, sans-serif; margin:0; background:#f2f6f3; color:#12261b; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin:0; background:#f2f6f3; color:#12261b; padding-bottom:84px; }
   .hero { background: linear-gradient(160deg,#075e36,#0a7a45 60%,#0d9455); color:#fff;
-          padding:28px 20px 44px; text-align:center; border-radius:0 0 28px 28px; }
-  .shield { width:74px; height:74px; margin:0 auto 10px; border-radius:20px;
+          padding:26px 20px 42px; text-align:center; border-radius:0 0 28px 28px; }
+  .shield { width:70px; height:70px; margin:0 auto 9px; border-radius:19px;
             background:rgba(255,255,255,.12); border:2px solid #e9c46a;
-            display:flex; align-items:center; justify-content:center; font-size:36px; }
-  .hero h1 { margin:0; font-size:25px; letter-spacing:.2px; }
+            display:flex; align-items:center; justify-content:center; font-size:34px; }
+  .hero h1 { margin:0; font-size:24px; }
   .hero .tag { margin:6px 0 0; color:#cdeeda; font-size:14px; }
-  .verified { display:inline-block; margin-top:12px; background:rgba(255,255,255,.15);
+  .verified { display:inline-block; margin-top:11px; background:rgba(255,255,255,.15);
               border:1px solid rgba(255,255,255,.35); padding:5px 12px; border-radius:999px; font-size:12.5px; }
-  .card { background:#fff; margin:-26px 16px 14px; border-radius:18px; padding:18px;
+  .card { background:#fff; margin:-24px 16px 14px; border-radius:18px; padding:18px;
           box-shadow:0 8px 24px rgba(7,94,54,.14); text-align:center; }
-  .card .rate { font-size:15px; color:#40564a; }
-  .card .rate b { color:#075e36; font-size:19px; }
-  button { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:16px;
+  .rate { font-size:15px; color:#40564a; } .rate b { color:#075e36; font-size:19px; }
+  button.main { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:16px;
            border:0; border-radius:14px; cursor:pointer; color:#fff;
            background:linear-gradient(135deg,#0a7a45,#0d9455); box-shadow:0 6px 16px rgba(10,122,69,.35); }
-  button:disabled { opacity:.55; }
+  button.main:disabled { opacity:.55; }
   #status { margin-top:12px; min-height:22px; font-weight:600; color:#075e36; font-size:14.5px; }
-  .section { margin:0 16px 14px; background:#fff; border-radius:18px; padding:16px 18px;
+  .section { margin:14px 16px; background:#fff; border-radius:18px; padding:16px 18px;
              box-shadow:0 4px 14px rgba(7,94,54,.08); }
   .section h2 { margin:0 0 10px; font-size:16px; color:#075e36; }
   .step { display:flex; gap:10px; align-items:flex-start; margin:9px 0; font-size:14.5px; line-height:1.45; }
   .num { flex:0 0 24px; height:24px; border-radius:50%; background:#e6f4ec; color:#075e36;
          font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .task { display:flex; justify-content:space-between; align-items:center; gap:10px;
+          padding:13px 0; border-bottom:1px solid #eef3f0; font-size:14.5px; }
+  .task:last-child { border-bottom:0; }
+  .task small { display:block; color:#6b7f73; margin-top:2px; }
+  .claim { border:0; background:#0a7a45; color:#fff; font-weight:700; padding:9px 14px;
+           border-radius:10px; cursor:pointer; white-space:nowrap; }
+  .linkbox { background:#e6f4ec; border:1px dashed #0a7a45; border-radius:12px; padding:12px;
+             font-size:13px; word-break:break-all; text-align:center; }
   .badges { display:flex; gap:8px; flex-wrap:wrap; }
   .badge { background:#e6f4ec; color:#075e36; border:1px solid #bfe3d0; padding:7px 12px;
            border-radius:999px; font-size:13px; font-weight:600; }
-  .foot { text-align:center; color:#6b7f73; font-size:12.5px; padding:2px 20px 26px; line-height:1.6; }
+  .menurow { display:flex; justify-content:space-between; padding:13px 2px; border-bottom:1px solid #eef3f0; font-size:15px; }
+  .menurow:last-child { border-bottom:0; }
+  .page { display:none; } .page.active { display:block; }
+  .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
+            display:flex; padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:10;
+            box-shadow:0 -4px 18px rgba(7,94,54,.10); }
+  .tab { flex:1; text-align:center; font-size:11.5px; color:#6b7f73; cursor:pointer; padding:4px 0; border-radius:10px; }
+  .tab .ic { display:block; font-size:21px; margin-bottom:2px; }
+  .tab.active { color:#075e36; font-weight:700; background:#e6f4ec; }
 </style>
 </head>
 <body>
-  <div class="hero">
-    <div class="shield">🛡️</div>
-    <h1>Trust Money Earn</h1>
-    <p class="tag">পয়েন্ট জমান, টাকা তুলুন</p>
-    <span class="verified">✓ নিরাপদ ও স্বচ্ছ পেমেন্ট ব্যবস্থা</span>
-  </div>
 
-  <div class="card">
-    <div class="rate">প্রতি বিজ্ঞাপনে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০টি বিজ্ঞাপন</div>
-    <button id="watch">💰 আয় করুন</button>
-    <div id="status"></div>
-  </div>
-
-  <div class="section">
-    <h2>কীভাবে আয় করবেন</h2>
-    <div class="step"><span class="num">১</span><span>উপরের বাটনে চাপ দিয়ে বিজ্ঞাপনটি পুরোটা দেখুন</span></div>
-    <div class="step"><span class="num">২</span><span>বিজ্ঞাপন শেষ হলেই পয়েন্ট আপনার ব্যালেন্সে যোগ হবে</span></div>
-    <div class="step"><span class="num">৩</span><span>৫,০০০ পয়েন্ট হলেই বিকাশ/নগদে উইথড্র করতে পারবেন</span></div>
-  </div>
-
-  <div class="section">
-    <h2>পেমেন্ট মাধ্যম</h2>
-    <div class="badges">
-      <span class="badge">বিকাশ</span>
-      <span class="badge">নগদ</span>
-      <span class="badge">সর্বনিম্ন উইথড্র ৫০ টাকা</span>
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="shield">🛡️</div>
+      <h1>Trust Money Earn</h1>
+      <p class="tag">পয়েন্ট জমান, টাকা তুলুন</p>
+      <span class="verified">✓ নিরাপদ ও স্বচ্ছ পেমেন্ট ব্যবস্থা</span>
+    </div>
+    <div class="card">
+      <div class="rate">প্রতি বারে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০ বার</div>
+      <button class="main" id="watch">💰 আয় করুন</button>
+      <div id="status"></div>
+    </div>
+    <div class="section">
+      <h2>কীভাবে আয় করবেন</h2>
+      <div class="step"><span class="num">১</span><span>উপরের বাটনে চাপ দিয়ে পুরোটা শেষ করুন</span></div>
+      <div class="step"><span class="num">২</span><span>শেষ হলেই পয়েন্ট আপনার ব্যালেন্সে যোগ হবে</span></div>
+      <div class="step"><span class="num">৩</span><span>৫,০০০ পয়েন্ট হলেই বিকাশ/নগদে উইথড্র করতে পারবেন</span></div>
     </div>
   </div>
 
-  <div class="foot">
-    কোনো সমস্যা হলে বটে মেসেজ করুন, আমরা সাহায্য করব।<br>
-    ভুয়া অ্যাকাউন্ট বা প্রতারণা করলে অ্যাকাউন্ট বন্ধ করা হবে।
+  <!-- TASK -->
+  <div class="page" id="page-task">
+    <div class="section" style="margin-top:18px">
+      <h2>🎯 আজকের টাস্ক</h2>
+      <div class="task"><div>🎁 প্রতিদিনের বোনাস<small>প্রতিদিন একবার</small></div>
+        <button class="claim" data-claim="daily">২০ পয়েন্ট</button></div>
+      <div class="task"><div>💰 আজ ৫ বার আয় করুন<small>শেষ হলে বোনাস</small></div>
+        <button class="claim" data-claim="ads5">৩০ পয়েন্ট</button></div>
+      <div class="task"><div>👥 ১ জন বন্ধুকে আমন্ত্রণ জানান<small>বন্ধু জয়েন করলেই</small></div>
+        <button class="claim" data-claim="invite1">৫০ পয়েন্ট</button></div>
+      <div id="task-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px"></div>
+    </div>
   </div>
+
+  <!-- INVITE -->
+  <div class="page" id="page-invite">
+    <div class="section" style="margin-top:18px">
+      <h2>👥 বন্ধুদের আমন্ত্রণ জানান</h2>
+      <p style="font-size:14.5px;line-height:1.55">আপনার লিংক দিয়ে বন্ধু জয়েন করলেই আপনি পাবেন <b>৫০ পয়েন্ট</b> বোনাস। যত বেশি বন্ধু, তত বেশি আয়!</p>
+      <div class="linkbox" id="ref-link">লিংক তৈরি হচ্ছে...</div>
+      <button class="main" id="copy-link">📋 লিংক কপি করুন</button>
+      <button class="main" id="share-link" style="background:linear-gradient(135deg,#2481cc,#2ea6e0)">📤 বন্ধুদের পাঠান</button>
+    </div>
+  </div>
+
+  <!-- MENU -->
+  <div class="page" id="page-menu">
+    <div class="section" style="margin-top:18px">
+      <h2>☰ মেনু</h2>
+      <div class="menurow"><span>💰 ব্যালেন্স</span><span>বটে দেখুন</span></div>
+      <div class="menurow"><span>🎯 টাস্ক</span><span>›</span></div>
+      <div class="menurow"><span>👥 রেফারেল</span><span>›</span></div>
+      <div class="menurow"><span>ℹ️ নিয়ম</span><span>›</span></div>
+      <div class="menurow"><span>🆘 সাপোর্ট</span><span>বটে মেসেজ করুন</span></div>
+    </div>
+    <div class="section">
+      <h2>ℹ️ নিয়ম</h2>
+      <div class="step"><span class="num">•</span><span>প্রতি বারে ১০ পয়েন্ট, দিনে সর্বোচ্চ ২০ বার</span></div>
+      <div class="step"><span class="num">•</span><span>১০০ পয়েন্ট = ১ টাকা</span></div>
+      <div class="step"><span class="num">•</span><span>উইথড্র কমপক্ষে ৫,০০০ পয়েন্ট (৫০ টাকা)</span></div>
+      <div class="step"><span class="num">•</span><span>ভুয়া অ্যাকাউন্ট বা প্রতারণা করলে অ্যাকাউন্ট বন্ধ হবে</span></div>
+    </div>
+  </div>
+
+  <!-- WITHDRAW -->
+  <div class="page" id="page-withdraw">
+    <div class="section" style="margin-top:18px">
+      <h2>💸 টাকা তুলুন</h2>
+      <p style="font-size:14.5px;line-height:1.55">৫,০০০ পয়েন্ট (৫০ টাকা) হলেই বিকাশ বা নগদে টাকা তুলতে পারবেন।</p>
+      <div class="badges">
+        <span class="badge">বিকাশ</span><span class="badge">নগদ</span><span class="badge">সর্বনিম্ন ৫০ টাকা</span>
+      </div>
+      <button class="main" id="withdraw-btn">💸 উইথড্র আবেদন করুন</button>
+      <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px"></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="tabbar">
+    <div class="tab active" data-page="home"><span class="ic">🏠</span>Home</div>
+    <div class="tab" data-page="task"><span class="ic">🎯</span>Task</div>
+    <div class="tab" data-page="invite"><span class="ic">👥</span>Invite</div>
+    <div class="tab" data-page="menu"><span class="ic">☰</span>Menu</div>
+    <div class="tab" data-page="withdraw"><span class="ic">💸</span>Withdraw</div>
+  </nav>
 
 <script>
   const tg = window.Telegram.WebApp;
   tg.ready(); tg.expand();
+  const uid = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : '';
+  const POINTS_PER_AD = 10;
+
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('page-' + tab.dataset.page).classList.add('active');
+      window.scrollTo(0, 0);
+    });
+  });
+
   const btn = document.getElementById('watch');
   const status = document.getElementById('status');
-  const POINTS_PER_AD = 10;
   btn.addEventListener('click', () => {
     if (typeof show_12555102 !== 'function') {
-      status.textContent = 'বিজ্ঞাপন লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
+      status.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
     }
     btn.disabled = true;
-    status.textContent = 'বিজ্ঞাপন চলছে, অনুগ্রহ করে শেষ পর্যন্ত দেখুন...';
+    status.textContent = 'চলছে, অনুগ্রহ করে শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
-      const uid = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : '';
       status.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
       try { tg.sendData(JSON.stringify({action:'ad_watched', uid: uid})); } catch(e) {}
       btn.disabled = false;
     }).catch(() => {
-      status.textContent = 'এখন বিজ্ঞাপন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+      status.textContent = 'এখন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
       btn.disabled = false;
     });
+  });
+
+  document.querySelectorAll('[data-claim]').forEach(b => {
+    b.addEventListener('click', () => {
+      try { tg.sendData(JSON.stringify({action:'claim_task', task:b.dataset.claim, uid:uid})); } catch(e) {}
+      document.getElementById('task-status').textContent = '✅ আবেদন পাঠানো হয়েছে, বটে ফলাফল দেখুন।';
+    });
+  });
+
+  const refLink = 'https://t.me/TrustMoneyEarn_bot?start=ref_' + uid;
+  document.getElementById('ref-link').textContent = refLink;
+  document.getElementById('copy-link').addEventListener('click', () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(refLink);
+    document.getElementById('copy-link').textContent = '✅ কপি হয়েছে';
+  });
+  document.getElementById('share-link').addEventListener('click', () => {
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(refLink) +
+      '&text=' + encodeURIComponent('Trust Money Earn-এ আয় শুরু করুন! 💰');
+    if (tg.openTelegramLink) tg.openTelegramLink(url); else window.open(url);
+  });
+
+  document.getElementById('withdraw-btn').addEventListener('click', () => {
+    try { tg.sendData(JSON.stringify({action:'withdraw_request', uid:uid})); } catch(e) {}
+    document.getElementById('withdraw-status').textContent = '✅ আবেদন পাঠানো হয়েছে, বটে বিস্তারিত দেখুন।';
   });
 </script>
 </body>
