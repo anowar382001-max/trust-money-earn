@@ -11,7 +11,12 @@
   * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; margin:0; background:#f2f6f3; color:#12261b; padding-bottom:84px; }
   .hero { background: linear-gradient(160deg,#075e36,#0a7a45 60%,#0d9455); color:#fff;
-          padding:26px 20px 42px; text-align:center; border-radius:0 0 28px 28px; }
+          padding:20px 20px 40px; text-align:center; border-radius:0 0 28px 28px; }
+  .banner { display:flex; align-items:center; justify-content:center; gap:10px;
+            background:rgba(255,255,255,.12); border:1.5px solid #e9c46a; border-radius:14px;
+            padding:9px 16px; margin:2px auto 4px; width:fit-content; max-width:100%; }
+  .bshield { font-size:22px; }
+  .bname { font-size:19px; font-weight:800; letter-spacing:.3px; color:#f6d98a; white-space:nowrap; }
   .shield { width:70px; height:70px; margin:0 auto 9px; border-radius:19px;
             background:rgba(255,255,255,.12); border:2px solid #e9c46a;
             display:flex; align-items:center; justify-content:center; font-size:34px; }
@@ -78,10 +83,7 @@
         <div id="user-avatar">👤</div>
         <div class="pinfo"><div id="user-name">বন্ধু</div><div id="user-id"></div></div>
       </div>
-      <div class="shield">🛡️</div>
-      <h1>Trust Money Earn</h1>
-      <p class="tag">পয়েন্ট জমান, টাকা তুলুন</p>
-      <span class="verified">✓ নিরাপদ ও স্বচ্ছ পেমেন্ট ব্যবস্থা</span>
+      <div class="banner"><span class="bshield">🛡️</span><span class="bname">Trust Money Earn</span></div>
     </div>
     <div class="card">
       <div class="rate">প্রতি বারে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০ বার</div>
