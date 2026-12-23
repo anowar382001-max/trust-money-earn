@@ -32,6 +32,10 @@
               border:1px solid rgba(255,255,255,.35); padding:5px 12px; border-radius:999px; font-size:12.5px; }
   .card { background:#fff; margin:-24px 16px 14px; border-radius:18px; padding:18px;
           box-shadow:0 8px 24px rgba(7,94,54,.14); text-align:center; }
+  .balance { background:#e6f4ec; border:1px solid #bfe3d0; border-radius:14px; padding:13px; margin-bottom:14px; }
+  .blabel { font-size:13px; color:#40564a; font-weight:600; }
+  .bpoints { font-size:27px; font-weight:800; color:#075e36; margin:3px 0 1px; }
+  .btaka { font-size:13.5px; color:#40564a; }
   .rate { font-size:15px; color:#40564a; } .rate b { color:#075e36; font-size:19px; }
   button.main { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:16px;
            border:0; border-radius:14px; cursor:pointer; color:#fff;
@@ -86,6 +90,9 @@
       <div class="banner"><span class="bshield">🛡️</span><span class="bname">Trust Money Earn</span></div>
     </div>
     <div class="card">
+      <div class="balance"><div class="blabel">💰 আপনার ব্যালেন্স</div>
+        <div class="bpoints"><span id="balance-points">—</span> পয়েন্ট</div>
+        <div class="btaka" id="balance-taka"></div></div>
       <div class="rate">প্রতি বারে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০ বার</div>
       <button class="main" id="watch">💰 আয় করুন</button>
       <div id="status"></div>
@@ -182,6 +189,16 @@
     }
   }
   const POINTS_PER_AD = 10;
+  let balance = parseInt(new URLSearchParams(location.search).get('p'), 10);
+  if (isNaN(balance)) balance = parseInt(localStorage.getItem('tme_balance'), 10);
+  function showBalance() {
+    if (isNaN(balance)) return;
+    document.getElementById('balance-points').textContent = balance.toLocaleString('bn-BD');
+    document.getElementById('balance-taka').textContent =
+      '= ' + (balance / 100).toFixed(2) + ' টাকা';
+    try { localStorage.setItem('tme_balance', balance); } catch(e) {}
+  }
+  showBalance();
 
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
@@ -203,6 +220,7 @@
     btn.disabled = true;
     status.textContent = 'চলছে, অনুগ্রহ করে শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
+      if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
       status.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
       try { tg.sendData(JSON.stringify({action:'ad_watched', uid: uid})); } catch(e) {}
       btn.disabled = false;
