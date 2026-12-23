@@ -374,8 +374,14 @@
       return;
     }
     b.disabled = true;
+    const startedAt = Date.now();
     st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
+      if (Date.now() - startedAt < 10000) {
+        st.textContent = '⚠️ কাজ শেষ হয়নি, Claim আসবে না। শেষ পর্যন্ত দেখুন।';
+        renderAds();
+        return;
+      }
       st.textContent = '✅ কাজ শেষ! এখন Claim চাপলেই পয়েন্ট পাবেন।';
       b.textContent = '🎁 Claim';
       b.disabled = false;
