@@ -99,10 +99,10 @@
   .taskrow:last-of-type { border-bottom:none; }
   .tic { width:46px; height:46px; border-radius:14px; background:#e6f4ec; display:flex;
          align-items:center; justify-content:center; font-size:22px; flex:none; }
-  .tinfo { flex:1; } .tinfo b { display:block; font-size:15px; }
-  .tinfo span { font-size:12.5px; color:#6b7f73; }
+  .tinfo { flex:1; } .tinfo b { display:block; font-size:13.5px; }
+  .tinfo span { font-size:11.5px; color:#6b7f73; }
   .claim { background:linear-gradient(135deg,#0a7a45,#0d9455); color:#fff; border:none;
-           padding:10px 14px; border-radius:999px; font-weight:700; font-size:13px; cursor:pointer; flex:none; }
+           padding:8px 12px; border-radius:999px; font-weight:700; font-size:12px; cursor:pointer; flex:none; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
             display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
@@ -144,24 +144,24 @@
   <!-- TASK -->
   <div class="page" id="page-task">
     <div class="wd-hero">
-      <div style="font-size:44px">🎯</div>
-      <div class="wd-amount" style="font-size:30px">আজকের টাস্ক</div>
-      <div class="wd-sub">টাস্ক শেষ করে বাড়তি পয়েন্ট নিন</div>
+      <div style="font-size:34px">🎯</div>
+      <div class="wd-amount" style="font-size:24px">আজকের টাস্ক ✨</div>
+      <div class="wd-sub" style="font-size:12.5px">শেষ করলেই বাড়তি পয়েন্ট 🎉</div>
     </div>
     <div class="section">
       <div class="taskrow">
         <div class="tic">🎁</div>
-        <div class="tinfo"><b>ডেইলি বোনাস</b><span>প্রতিদিন একবার নিন</span></div>
+        <div class="tinfo"><b>🎁 ডেইলি বোনাস</b><span>প্রতিদিন ১ বার</span></div>
         <button class="claim" data-claim="daily">৫০ পয়েন্ট</button>
       </div>
       <div class="taskrow">
         <div class="tic">📺</div>
-        <div class="tinfo"><b>৫ বার আয় করুন</b><span>আজ ৫ বার শেষ করুন</span></div>
+        <div class="tinfo"><b>📺 ৫ বার আয়</b><span>আজকের মধ্যেই শেষ করো</span></div>
         <button class="claim" data-claim="ads5">১০০ পয়েন্ট</button>
       </div>
       <div class="taskrow">
         <div class="tic">👥</div>
-        <div class="tinfo"><b>১ জন বন্ধু ডাকুন</b><span>বন্ধু আয় শুরু করলেই</span></div>
+        <div class="tinfo"><b>👥 বন্ধু ডাকো</b><span>বন্ধু আয় করলেই পাবে</span></div>
         <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button>
       </div>
       <div id="task-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
@@ -173,7 +173,7 @@
     <div class="wd-hero">
       <div style="font-size:44px">🎁</div>
       <div class="wd-amount" style="font-size:30px">বন্ধুদের আমন্ত্রণ জানান</div>
-      <div class="wd-sub">বন্ধু আয় শুরু করলেই ৩০০ পয়েন্ট বোনাস</div>
+      <div class="wd-sub">বন্ধু আয় করলেই পাবে ৩০০ পয়েন্ট বোনাস</div>
     </div>
     <div class="section">
       <h2>আপনার রেফারেল লিংক</h2>
@@ -187,7 +187,7 @@
       <div class="today"><span>✅ সক্রিয় বন্ধু</span><b><span id="inv-active">০</span> / ৩ জন</b></div>
       <div class="bar" style="margin-top:10px"><div class="fill gold" id="inv-bar"></div></div>
       <p style="font-size:13px;color:#6b7f73;line-height:1.55;margin:12px 0 0">
-        উইথড্র করতে ৩ জন সক্রিয় বন্ধু লাগবে। বন্ধু আয় শুরু করলেই সে সক্রিয় হবে।</p>
+        উইথড্র করতে ৩ জন সক্রিয় বন্ধু লাগবে। বন্ধু আয় করলেই পাবে সে সক্রিয় হবে।</p>
     </div>
   </div>
 
