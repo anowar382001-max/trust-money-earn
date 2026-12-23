@@ -103,6 +103,18 @@
   .tinfo span { font-size:10.5px; color:#6b7f73; }
   .claim { background:linear-gradient(135deg,#0a7a45,#0d9455); color:#fff; border:none;
            padding:6px 10px; border-radius:999px; font-weight:700; font-size:11px; cursor:pointer; flex:none; }
+  .task-progress { display:flex; justify-content:space-between; font-size:12.5px;
+                   color:#cdeeda; margin-top:16px; }
+  .task-progress b { color:#f6d98a; }
+  .taskcard { display:flex; align-items:center; gap:12px; background:#fff; border-radius:18px;
+              padding:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(7,94,54,.10);
+              border:1px solid #e8f2ec; }
+  .taskcard.hero-card { background:linear-gradient(135deg,#075e36,#0d9455); color:#fff; }
+  .taskcard.hero-card .tinfo span { color:#cdeeda; }
+  .taskcard.gold-card { background:linear-gradient(135deg,#fff8e6,#fff); border-color:#f0dfae; }
+  .big-tic { width:50px; height:50px; border-radius:16px; font-size:24px; }
+  .hero-card .big-tic { background:rgba(255,255,255,.18); }
+  .gold-btn { background:linear-gradient(135deg,#d9a441,#e9c46a); color:#5a3d00; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
             display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
@@ -147,21 +159,27 @@
       <div style="font-size:34px">🎯</div>
       <div class="wd-amount" style="font-size:24px">আজকের টাস্ক ✨</div>
       <div class="wd-sub" style="font-size:12.5px">শেষ করলেই বাড়তি পয়েন্ট 🎉</div>
+      <div class="task-progress">
+        <span>আজকের কাজ</span><b><span id="task-ads-done">০</span> / ২০</b>
+      </div>
+      <div class="bar" style="background:rgba(255,255,255,.25);margin-top:8px">
+        <div class="fill gold" id="task-ads-bar"></div>
+      </div>
     </div>
-    <div class="section">
-      <div class="taskrow">
-        <div class="tic">🎁</div>
-        <div class="tinfo"><b>🎁 ডেইলি বোনাস</b><span>প্রতিদিন ১ বার</span></div>
+    <div class="section" style="background:transparent;box-shadow:none;padding:0 14px">
+      <div class="taskcard gold-card">
+        <div class="tic big-tic">🎁</div>
+        <div class="tinfo"><b>ডেইলি বোনাস</b><span>প্রতিদিন ১ বার নিন</span></div>
         <button class="claim" data-claim="daily">৫০ পয়েন্ট</button>
       </div>
-      <div class="taskrow">
-        <div class="tic">▶️</div>
-        <div class="tinfo"><b>কাজ শুরু</b><span>প্রতিবার ৩০ পয়েন্ট, দিনে ২০ বার</span></div>
-        <button class="claim" id="earn-btn">শুরু করুন</button>
+      <div class="taskcard hero-card">
+        <div class="tic big-tic">▶️</div>
+        <div class="tinfo"><b>কাজ শুরু</b><span>প্রতিবার ৩০ পয়েন্ট • দিনে ২০ বার</span></div>
+        <button class="claim gold-btn" id="earn-btn">শুরু করুন</button>
       </div>
-      <div class="taskrow">
-        <div class="tic">👥</div>
-        <div class="tinfo"><b>👥 বন্ধু ডাকো</b><span>বন্ধু আয় করলেই পাবে</span></div>
+      <div class="taskcard">
+        <div class="tic big-tic">👥</div>
+        <div class="tinfo"><b>বন্ধু ডাকো</b><span>বন্ধু আয় করলেই পাবে</span></div>
         <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button>
       </div>
       <div id="task-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
@@ -344,6 +362,11 @@
     });
   });
 
+  const _adsParam = parseInt(new URLSearchParams(location.search).get('a'), 10);
+  if (!isNaN(_adsParam)) {
+    document.getElementById('task-ads-done').textContent = Math.min(_adsParam,20).toLocaleString('bn-BD');
+    document.getElementById('task-ads-bar').style.width = Math.min(_adsParam/20*100,100) + '%';
+  }
   let adsDone = parseInt(new URLSearchParams(location.search).get('a'), 10);
   if (isNaN(adsDone)) adsDone = parseInt(localStorage.getItem('tme_ads_' + new Date().toDateString()), 10) || 0;
   function renderAds() {
