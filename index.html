@@ -54,9 +54,11 @@
   .tab .ic { display:block; font-size:21px; margin-bottom:2px; }
   .tab.active { color:#075e36; font-weight:700; background:#e6f4ec; }
   .tab.home-tab { background:transparent; }
-  .tab .circle { display:flex; align-items:center; justify-content:center; width:46px; height:46px;
-                 margin:0 auto 2px; border-radius:50%; font-size:24px; color:#fff;
-                 background:linear-gradient(135deg,#0a7a45,#0d9455);
+  .tab .circle { display:flex; flex-direction:column; align-items:center; justify-content:center; width:56px; height:56px;
+                 margin:0 auto; border-radius:50%; color:#fff; line-height:1.1; }
+  .tab .circle .cic { font-size:20px; }
+  .tab .circle .ctext { font-size:10.5px; font-weight:700; }
+  .tab .circle { background:linear-gradient(135deg,#0a7a45,#0d9455);
                  border:3px solid #e9c46a; box-shadow:0 6px 16px rgba(10,122,69,.45); }
 </style>
 </head>
@@ -144,7 +146,7 @@
   <nav class="tabbar">
     <div class="tab" data-page="menu"><span class="ic">☰</span>Menu</div>
     <div class="tab" data-page="task"><span class="ic">🎯</span>Task</div>
-    <div class="tab active home-tab" data-page="home"><span class="circle">🏠</span>Home</div>
+    <div class="tab active home-tab" data-page="home"><span class="circle"><span class="cic">🏠</span><span class="ctext">Home</span></span></div>
     <div class="tab" data-page="withdraw"><span class="ic">💸</span>Withdraw</div>
     <div class="tab" data-page="invite"><span class="ic">👥</span>Invite</div>
   </nav>
