@@ -200,14 +200,8 @@
         <option value="নগদ">নগদ</option>
       </select>
       <label class="flabel">কত টাকা তুলবেন</label>
-      <select id="wd-amount" class="field">
-        <option value="">Select করুন</option>
-        <option value="20">২০ টাকা (২,০০০ পয়েন্ট)</option>
-        <option value="50">৫০ টাকা (৫,০০০ পয়েন্ট)</option>
-        <option value="100">১০০ টাকা (১০,০০০ পয়েন্ট)</option>
-        <option value="200">২০০ টাকা (২০,০০০ পয়েন্ট)</option>
-        <option value="500">৫০০ টাকা (৫০,০০০ পয়েন্ট)</option>
-      </select>
+      <input id="wd-amount" class="field" type="number" inputmode="numeric" min="20"
+             placeholder="টাকার পরিমাণ লিখুন (কমপক্ষে ২০)">
       <label class="flabel">কোন নম্বরে নেবেন</label>
       <input id="wd-number" class="field" type="tel" inputmode="numeric" maxlength="11"
              placeholder="01XXXXXXXXX">
@@ -332,7 +326,7 @@
     const number = document.getElementById('wd-number').value.trim();
     const st = document.getElementById('withdraw-status');
     if (!method) { st.textContent = '⚠️ আগে পেমেন্ট মাধ্যম বেছে নিন।'; return; }
-    if (!amount) { st.textContent = '⚠️ কত টাকা তুলবেন বেছে নিন।'; return; }
+    if (!amount || parseInt(amount,10) < 20) { st.textContent = '⚠️ কমপক্ষে ২০ টাকা লিখুন।'; return; }
     if (!/^01[3-9]\d{8}$/.test(number)) { st.textContent = '⚠️ সঠিক ১১ সংখ্যার নম্বর দিন।'; return; }
     try { tg.sendData(JSON.stringify({action:'withdraw_request', uid:uid,
       method:method, amount:parseInt(amount,10), number:number})); } catch(e) {}
