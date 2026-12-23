@@ -36,6 +36,10 @@
   .blabel { font-size:13px; color:#40564a; font-weight:600; }
   .bpoints { font-size:27px; font-weight:800; color:#075e36; margin:3px 0 1px; }
   .btaka { font-size:13.5px; color:#40564a; }
+  .today { display:flex; justify-content:space-between; align-items:center; background:#fff;
+           border:1px solid #e2ece5; border-radius:11px; padding:9px 13px; margin-top:9px;
+           font-size:13px; color:#40564a; }
+  .today b { color:#075e36; font-size:13.5px; }
   .rate { font-size:15px; color:#40564a; } .rate b { color:#075e36; font-size:19px; }
   button.main { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:16px;
            border:0; border-radius:14px; cursor:pointer; color:#fff;
@@ -100,6 +104,7 @@
       <div class="balance"><div class="blabel">💰 আপনার ব্যালেন্স</div>
         <div class="bpoints"><span id="balance-points">—</span> পয়েন্ট</div>
         <div class="btaka" id="balance-taka"></div></div>
+      <div class="today"><span>📅 আজকের আয়</span><b><span id="today-points">০</span> পয়েন্ট</b></div>
       <div id="status"></div>
     </div>
   </div>
@@ -198,6 +203,9 @@
     try { localStorage.setItem('tme_balance', balance); } catch(e) {}
   }
   showBalance();
+  let todayPts = parseInt(new URLSearchParams(location.search).get('t'), 10);
+  if (!isNaN(todayPts)) document.getElementById('today-points').textContent =
+    todayPts.toLocaleString('bn-BD');
 
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
