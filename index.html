@@ -376,12 +376,19 @@
     b.disabled = true;
     const startedAt = Date.now();
     st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
+    const timer = setInterval(() => {
+      const left = 30 - Math.floor((Date.now() - startedAt) / 1000);
+      if (left > 0) b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
+      else clearInterval(timer);
+    }, 250);
     show_12555102().then(() => {
-      if (Date.now() - startedAt < 30000) {
-        st.textContent = '⚠️ কাজ শেষ হয়নি, Claim আসবে না। শেষ পর্যন্ত দেখুন।';
-        renderAds();
-        return;
+      const wait = 30000 - (Date.now() - startedAt);
+      if (wait > 0) {
+        st.textContent = '⏳ একটু অপেক্ষা করুন, Claim আসছে...';
+        return new Promise(r => setTimeout(r, wait));
       }
+    }).then(() => {
+      clearInterval(timer);
       st.textContent = '✅ কাজ শেষ! এখন Claim চাপলেই পয়েন্ট পাবেন।';
       b.textContent = '🎁 Claim';
       b.disabled = false;
@@ -394,6 +401,7 @@
         renderAds();
       };
     }).catch(() => {
+      clearInterval(timer);
       st.textContent = '⚠️ কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
       renderAds();
     });
