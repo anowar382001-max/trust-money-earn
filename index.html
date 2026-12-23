@@ -73,6 +73,23 @@
   .menurow { display:flex; justify-content:space-between; padding:13px 2px; border-bottom:1px solid #eef3f0; font-size:15px; }
   .menurow:last-child { border-bottom:0; }
   .page { display:none; } .page.active { display:block; }
+  .wd-hero { background:linear-gradient(160deg,#075e36,#0d9455); color:#fff; text-align:center;
+             padding:26px 20px 30px; border-radius:0 0 28px 28px; }
+  .wd-label { font-size:13.5px; color:#cdeeda; font-weight:600; }
+  .wd-amount { font-size:38px; font-weight:800; margin:6px 0 2px; color:#f6d98a; }
+  .wd-sub { font-size:13.5px; color:#cdeeda; }
+  .prog-row { display:flex; justify-content:space-between; font-size:13.5px; color:#40564a; margin-bottom:7px; }
+  .prog-row b { color:#075e36; }
+  .bar { height:10px; background:#e6f4ec; border-radius:999px; overflow:hidden; }
+  .bar .fill { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#0a7a45,#0d9455); transition:width .6s; }
+  .bar .fill.gold { background:linear-gradient(90deg,#d9a441,#e9c46a); }
+  .methods { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .method { display:flex; align-items:center; justify-content:center; gap:9px; padding:14px;
+            border:2px solid #e2ece5; border-radius:14px; font-weight:700; font-size:15px; cursor:pointer; }
+  .method.selected { border-color:#0a7a45; background:#e6f4ec; }
+  .mic { width:30px; height:30px; border-radius:50%; color:#fff; display:flex; align-items:center;
+         justify-content:center; font-size:14px; font-weight:800; }
+  .mic.bkash { background:#e2136e; } .mic.nagad { background:#f6921e; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
             display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
@@ -157,16 +174,26 @@
 
   <!-- WITHDRAW -->
   <div class="page" id="page-withdraw">
-    <div class="section" style="margin-top:18px">
-      <h2>💸 টাকা তুলুন</h2>
-      <p style="font-size:14.5px;line-height:1.55">২,০০০ পয়েন্ট (২০ টাকা) এবং ৩ জন সক্রিয় রেফারেল হলেই বিকাশ বা নগদে টাকা তুলতে পারবেন।</p>
-      <div class="today"><span>💰 ব্যালেন্স</span><b><span id="wd-points">০</span> / ২,০০০ পয়েন্ট</b></div>
-      <div class="today"><span>👥 সক্রিয় রেফারেল</span><b><span id="wd-refs">০</span> / ৩ জন</b></div>
-      <div class="badges" style="margin-top:12px">
-        <span class="badge">বিকাশ</span><span class="badge">নগদ</span><span class="badge">সর্বনিম্ন ২০ টাকা</span><span class="badge">৩ জন সক্রিয় রেফারেল আবশ্যক</span>
+    <div class="wd-hero">
+      <div class="wd-label">💸 উইথড্র ব্যালেন্স</div>
+      <div class="wd-amount"><span id="wd-taka">০</span> টাকা</div>
+      <div class="wd-sub"><span id="wd-points">০</span> পয়েন্ট</div>
+    </div>
+    <div class="section">
+      <h2>শর্ত পূরণ</h2>
+      <div class="prog-row"><span>💰 ২,০০০ পয়েন্ট</span><b id="wd-points-label">০ / ২,০০০</b></div>
+      <div class="bar"><div class="fill" id="wd-points-bar"></div></div>
+      <div class="prog-row" style="margin-top:14px"><span>👥 ৩ জন সক্রিয় রেফারেল</span><b id="wd-refs-label">০ / ৩</b></div>
+      <div class="bar"><div class="fill gold" id="wd-refs-bar"></div></div>
+    </div>
+    <div class="section">
+      <h2>পেমেন্ট মাধ্যম</h2>
+      <div class="methods">
+        <div class="method selected" data-method="বিকাশ"><span class="mic bkash">বি</span>বিকাশ</div>
+        <div class="method" data-method="নগদ"><span class="mic nagad">ন</span>নগদ</div>
       </div>
       <button class="main" id="withdraw-btn">💸 উইথড্র আবেদন করুন</button>
-      <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px"></div>
+      <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
 
@@ -210,9 +237,25 @@
   let todayPts = parseInt(new URLSearchParams(location.search).get('t'), 10);
   if (!isNaN(todayPts)) document.getElementById('today-points').textContent =
     todayPts.toLocaleString('bn-BD');
-  [['w','week-points'],['m','month-points'],['p','wd-points'],['r','wd-refs']].forEach(([k,id]) => {
+  [['w','week-points'],['m','month-points']].forEach(([k,id]) => {
     const v = parseInt(new URLSearchParams(location.search).get(k), 10);
     if (!isNaN(v)) document.getElementById(id).textContent = v.toLocaleString('bn-BD');
+  });
+  const wdPts = isNaN(balance) ? 0 : balance;
+  const wdRefs = parseInt(new URLSearchParams(location.search).get('r'), 10) || 0;
+  document.getElementById('wd-points').textContent = wdPts.toLocaleString('bn-BD');
+  document.getElementById('wd-taka').textContent = (wdPts / 100).toFixed(2);
+  document.getElementById('wd-points-label').textContent =
+    Math.min(wdPts, 2000).toLocaleString('bn-BD') + ' / ২,০০০';
+  document.getElementById('wd-points-bar').style.width = Math.min(wdPts / 2000 * 100, 100) + '%';
+  document.getElementById('wd-refs-label').textContent =
+    Math.min(wdRefs, 3).toLocaleString('bn-BD') + ' / ৩';
+  document.getElementById('wd-refs-bar').style.width = Math.min(wdRefs / 3 * 100, 100) + '%';
+  document.querySelectorAll('.method').forEach(m => {
+    m.addEventListener('click', () => {
+      document.querySelectorAll('.method').forEach(x => x.classList.remove('selected'));
+      m.classList.add('selected');
+    });
   });
 
   document.querySelectorAll('.tab').forEach(tab => {
