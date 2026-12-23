@@ -358,9 +358,8 @@
   document.getElementById('inv-bar').style.width = Math.min(wdRefs / 3 * 100, 100) + '%';
   const wdUnlocked = wdPts >= 2000 && wdRefs >= 3;
   const wdBtn = document.getElementById('withdraw-btn');
-  ['wd-method','wd-amount','wd-number'].forEach(id => {
-    document.getElementById(id).disabled = !wdUnlocked;
-  });
+  // Payment method/amount/number always visible and selectable;
+  // only the submit button stays locked until conditions are met.
   if (wdUnlocked) {
     wdBtn.textContent = '💸 উইথড্র আবেদন করুন';
   } else {
