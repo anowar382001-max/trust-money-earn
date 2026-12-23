@@ -155,9 +155,9 @@
         <button class="claim" data-claim="daily">৫০ পয়েন্ট</button>
       </div>
       <div class="taskrow">
-        <div class="tic">📺</div>
-        <div class="tinfo"><b>📺 ৫ বার আয়</b><span>আজকের মধ্যেই শেষ করো</span></div>
-        <button class="claim" data-claim="ads5">১০০ পয়েন্ট</button>
+        <div class="tic">▶️</div>
+        <div class="tinfo"><b>কাজ শুরু</b><span>প্রতিবার ৩০ পয়েন্ট, দিনে ২০ বার</span></div>
+        <button class="claim" id="earn-btn">শুরু করুন</button>
       </div>
       <div class="taskrow">
         <div class="tic">👥</div>
@@ -330,29 +330,29 @@
     });
   });
 
-  const btn = document.getElementById('watch');
-  const status = document.getElementById('status');
-  if (btn) btn.addEventListener('click', () => {
+  const earnBtn = document.getElementById('earn-btn');
+  if (earnBtn) earnBtn.addEventListener('click', () => {
+    const st = document.getElementById('task-status');
     if (typeof show_12555102 !== 'function') {
-      status.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
+      st.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
     }
-    btn.disabled = true;
-    status.textContent = 'চলছে, অনুগ্রহ করে শেষ পর্যন্ত অপেক্ষা করুন...';
+    earnBtn.disabled = true;
+    st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
       if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
-      status.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
-      try { tg.sendData(JSON.stringify({action:'ad_watched', uid: uid})); } catch(e) {}
-      btn.disabled = false;
+      st.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
+      try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
+      earnBtn.disabled = false;
     }).catch(() => {
-      status.textContent = 'এখন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
-      btn.disabled = false;
+      st.textContent = 'এখন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+      earnBtn.disabled = false;
     });
   });
 
   document.querySelectorAll('[data-claim]').forEach(b => {
     b.addEventListener('click', () => {
-      try { tg.sendData(JSON.stringify({action:'claim_task', task:b.dataset.claim, uid:uid})); } catch(e) {}
+      try { tg.sendData(JSON.stringify({action:'claim_task', task:b.dataset.claim, uid:uid, fp:deviceFp})); } catch(e) {}
       document.getElementById('task-status').textContent = '✅ আবেদন পাঠানো হয়েছে, বটে ফলাফল দেখুন।';
     });
   });
