@@ -311,6 +311,12 @@
   const tg = window.Telegram.WebApp;
   tg.ready(); tg.expand();
   const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
+  const _qs = new URLSearchParams(location.search);
+  if (_qs.get('n')) {
+    document.getElementById('user-name').textContent = _qs.get('n');
+    document.getElementById('user-id').textContent =
+      _qs.get('u') ? '@' + _qs.get('u') : '';
+  }
   const uid = tgUser ? tgUser.id : '';
   if (tgUser) {
     const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
@@ -481,6 +487,11 @@
       window.scrollTo(0, 0);
     });
   });
+  if (_qs.get('n')) {
+    document.getElementById('menu-name').textContent = _qs.get('n');
+    document.getElementById('menu-username').textContent =
+      _qs.get('u') ? '@' + _qs.get('u') : '';
+  }
   const _u = tg.initDataUnsafe && tg.initDataUnsafe.user;
   if (_u) {
     document.getElementById('menu-name').textContent =
