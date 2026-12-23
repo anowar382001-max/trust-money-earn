@@ -164,6 +164,7 @@
         <div class="tinfo"><b>👥 বন্ধু ডাকো</b><span>বন্ধু আয় করলেই পাবে</span></div>
         <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button>
       </div>
+      <div id="ads-list" style="display:none;margin-top:6px"></div>
       <div id="task-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
@@ -330,24 +331,56 @@
     });
   });
 
-  const earnBtn = document.getElementById('earn-btn');
-  if (earnBtn) earnBtn.addEventListener('click', () => {
+  let adsDone = parseInt(new URLSearchParams(location.search).get('a'), 10);
+  if (isNaN(adsDone)) adsDone = parseInt(localStorage.getItem('tme_ads_' + new Date().toDateString()), 10) || 0;
+  function renderAds() {
+    const list = document.getElementById('ads-list');
+    list.innerHTML = '';
+    for (let i = 1; i <= 20; i++) {
+      const row = document.createElement('div');
+      row.className = 'taskrow';
+      const state = i <= adsDone ? 'done' : (i === adsDone + 1 ? 'open' : 'locked');
+      row.innerHTML = '<div class="tic">' + (state === 'done' ? '✅' : state === 'open' ? '▶️' : '🔒') + '</div>' +
+        '<div class="tinfo"><b>কাজ ' + i.toLocaleString('bn-BD') + '</b><span>' +
+        (state === 'done' ? 'শেষ হয়েছে' : state === 'open' ? 'এখন শুরু করুন' : 'আগেরটা শেষ করুন') +
+        '</span></div>';
+      const b = document.createElement('button');
+      b.className = 'claim';
+      b.textContent = state === 'done' ? '✓ ৩০ পয়েন্ট' : state === 'open' ? 'শুরু করুন' : '🔒 লক';
+      b.disabled = state !== 'open';
+      if (state !== 'open') b.style.opacity = '.55';
+      b.addEventListener('click', () => runAd(b));
+      row.appendChild(b);
+      list.appendChild(row);
+    }
+  }
+  function runAd(b) {
     const st = document.getElementById('task-status');
     if (typeof show_12555102 !== 'function') {
       st.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
     }
-    earnBtn.disabled = true;
+    b.disabled = true;
     st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
+      adsDone += 1;
+      localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone);
       if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
-      st.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
+      st.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে। পরের কাজ খুলেছে।';
       try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
-      earnBtn.disabled = false;
+      renderAds();
     }).catch(() => {
       st.textContent = 'এখন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
-      earnBtn.disabled = false;
+      b.disabled = false;
     });
+  }
+  const earnBtn = document.getElementById('earn-btn');
+  if (earnBtn) earnBtn.addEventListener('click', () => {
+    const list = document.getElementById('ads-list');
+    const show = list.style.display === 'none';
+    list.style.display = show ? 'block' : 'none';
+    earnBtn.textContent = show ? 'বন্ধ করুন' : 'শুরু করুন';
+    if (show) renderAds();
   });
 
   document.querySelectorAll('[data-claim]').forEach(b => {
