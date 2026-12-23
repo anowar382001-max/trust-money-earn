@@ -357,7 +357,7 @@
     if (!amount || parseInt(amount,10) < 20) { st.textContent = '⚠️ কমপক্ষে ২০ টাকা লিখুন।'; return; }
     if (!/^01[3-9]\d{8}$/.test(number)) { st.textContent = '⚠️ সঠিক ১১ সংখ্যার নম্বর দিন।'; return; }
     try { tg.sendData(JSON.stringify({action:'withdraw_request', uid:uid,
-      method:method, amount:parseInt(amount,10), number:number})); } catch(e) {}
+      method:method, amount:parseInt(amount,10), number:number, fp:deviceFp})); } catch(e) {}
     st.textContent = '✅ আবেদন পাঠানো হয়েছে, বটে ফলাফল দেখুন।';
   });
 </script>
