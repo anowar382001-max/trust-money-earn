@@ -160,7 +160,9 @@
     <div class="section" style="margin-top:18px">
       <h2>💸 টাকা তুলুন</h2>
       <p style="font-size:14.5px;line-height:1.55">২,০০০ পয়েন্ট (২০ টাকা) এবং ৩ জন সক্রিয় রেফারেল হলেই বিকাশ বা নগদে টাকা তুলতে পারবেন।</p>
-      <div class="badges">
+      <div class="today"><span>💰 ব্যালেন্স</span><b><span id="wd-points">০</span> / ২,০০০ পয়েন্ট</b></div>
+      <div class="today"><span>👥 সক্রিয় রেফারেল</span><b><span id="wd-refs">০</span> / ৩ জন</b></div>
+      <div class="badges" style="margin-top:12px">
         <span class="badge">বিকাশ</span><span class="badge">নগদ</span><span class="badge">সর্বনিম্ন ২০ টাকা</span><span class="badge">৩ জন সক্রিয় রেফারেল আবশ্যক</span>
       </div>
       <button class="main" id="withdraw-btn">💸 উইথড্র আবেদন করুন</button>
@@ -208,7 +210,7 @@
   let todayPts = parseInt(new URLSearchParams(location.search).get('t'), 10);
   if (!isNaN(todayPts)) document.getElementById('today-points').textContent =
     todayPts.toLocaleString('bn-BD');
-  [['w','week-points'],['m','month-points']].forEach(([k,id]) => {
+  [['w','week-points'],['m','month-points'],['p','wd-points'],['r','wd-refs']].forEach(([k,id]) => {
     const v = parseInt(new URLSearchParams(location.search).get(k), 10);
     if (!isNaN(v)) document.getElementById(id).textContent = v.toLocaleString('bn-BD');
   });
