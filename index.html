@@ -441,7 +441,7 @@
       if (left > 0) b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
       else clearInterval(timer);
     }, 250);
-    show_12555102().then(() => {
+    show_12555102({ymid: String(uid || 'guest')}).then(() => {
       clearInterval(timer);
       if (Date.now() - startedAt < 30000) {
         st.textContent = '⚠️ পুরো কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
@@ -461,9 +461,13 @@
       };
     }).catch(() => {
       clearInterval(timer);
-      st.textContent = '⚠️ কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
+      st.textContent = '⚠️ এখন বিজ্ঞাপন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।';
       renderAds();
     });
+  }
+  // Preload first ad so it shows instantly
+  if (typeof show_12555102 === 'function') {
+    try { show_12555102({type:'preload', ymid:String(uid || 'guest'), timeout:10}).catch(()=>{}); } catch(e) {}
   }
   const earnBtn = document.getElementById('earn-btn');
   if (earnBtn) earnBtn.addEventListener('click', () => {
