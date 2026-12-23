@@ -382,13 +382,12 @@
       else clearInterval(timer);
     }, 250);
     show_12555102().then(() => {
-      const wait = 30000 - (Date.now() - startedAt);
-      if (wait > 0) {
-        st.textContent = '⏳ একটু অপেক্ষা করুন, Claim আসছে...';
-        return new Promise(r => setTimeout(r, wait));
-      }
-    }).then(() => {
       clearInterval(timer);
+      if (Date.now() - startedAt < 30000) {
+        st.textContent = '⚠️ পুরো কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
+        renderAds();
+        return;
+      }
       st.textContent = '✅ কাজ শেষ! এখন Claim চাপলেই পয়েন্ট পাবেন।';
       b.textContent = '🎁 Claim';
       b.disabled = false;
