@@ -149,12 +149,24 @@
 
   <!-- INVITE -->
   <div class="page" id="page-invite">
-    <div class="section" style="margin-top:18px">
-      <h2>👥 বন্ধুদের আমন্ত্রণ জানান</h2>
-      <p style="font-size:14.5px;line-height:1.55">আপনার লিংক দিয়ে বন্ধু জয়েন করলেই আপনি পাবেন <b>১০০ পয়েন্ট</b> বোনাস। যত বেশি বন্ধু, তত বেশি আয়!</p>
+    <div class="wd-hero">
+      <div style="font-size:44px">🎁</div>
+      <div class="wd-amount" style="font-size:30px">বন্ধু ডাকুন, বোনাস পান</div>
+      <div class="wd-sub">প্রতি বন্ধু জয়েন করলেই ১০০ পয়েন্ট বোনাস</div>
+    </div>
+    <div class="section">
+      <h2>আপনার রেফারেল লিংক</h2>
       <div class="linkbox" id="ref-link">লিংক তৈরি হচ্ছে...</div>
       <button class="main" id="copy-link">📋 লিংক কপি করুন</button>
       <button class="main" id="share-link" style="background:linear-gradient(135deg,#2481cc,#2ea6e0)">📤 বন্ধুদের পাঠান</button>
+    </div>
+    <div class="section">
+      <h2>আপনার রেফারেল</h2>
+      <div class="today"><span>👥 মোট বন্ধু জয়েন করেছে</span><b><span id="inv-total">০</span> জন</b></div>
+      <div class="today"><span>✅ সক্রিয় বন্ধু</span><b><span id="inv-active">০</span> / ৩ জন</b></div>
+      <div class="bar" style="margin-top:10px"><div class="fill gold" id="inv-bar"></div></div>
+      <p style="font-size:13px;color:#6b7f73;line-height:1.55;margin:12px 0 0">
+        উইথড্র করতে ৩ জন সক্রিয় বন্ধু লাগবে। বন্ধু আয় শুরু করলেই সে সক্রিয় হবে।</p>
     </div>
   </div>
 
@@ -264,6 +276,10 @@
   document.getElementById('wd-refs-label').textContent =
     Math.min(wdRefs, 3).toLocaleString('bn-BD') + ' / ৩';
   document.getElementById('wd-refs-bar').style.width = Math.min(wdRefs / 3 * 100, 100) + '%';
+  const invTotal = parseInt(new URLSearchParams(location.search).get('rt'), 10) || 0;
+  document.getElementById('inv-total').textContent = invTotal.toLocaleString('bn-BD');
+  document.getElementById('inv-active').textContent = Math.min(wdRefs, 3).toLocaleString('bn-BD');
+  document.getElementById('inv-bar').style.width = Math.min(wdRefs / 3 * 100, 100) + '%';
   const wdUnlocked = wdPts >= 2000 && wdRefs >= 3;
   const wdBtn = document.getElementById('withdraw-btn');
   ['wd-method','wd-amount','wd-number'].forEach(id => {
