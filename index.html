@@ -164,7 +164,6 @@
         <div class="tinfo"><b>👥 বন্ধু ডাকো</b><span>বন্ধু আয় করলেই পাবে</span></div>
         <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button>
       </div>
-      <div id="ads-list" style="display:none;margin-top:6px"></div>
       <div id="task-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
@@ -241,6 +240,20 @@
              placeholder="01XXXXXXXXX">
       <button class="main" id="withdraw-btn">🔒 উইথড্র লক আছে</button>
       <div id="withdraw-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
+    </div>
+  </div>
+
+  <!-- ADS PAGE -->
+  <div class="page" id="page-ads">
+    <div class="wd-hero">
+      <div style="font-size:34px">▶️</div>
+      <div class="wd-amount" style="font-size:24px">কাজের লিস্ট ✨</div>
+      <div class="wd-sub" style="font-size:12.5px">একটা শেষ করলেই পরেরটা খুলবে</div>
+    </div>
+    <div class="section">
+      <button class="main" id="ads-back" style="background:#e6f4ec;color:#075e36;margin-bottom:10px">← ফিরে যান</button>
+      <div id="ads-list"></div>
+      <div id="ads-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
 
@@ -355,7 +368,7 @@
     }
   }
   function runAd(b) {
-    const st = document.getElementById('task-status');
+    const st = document.getElementById('ads-status');
     if (typeof show_12555102 !== 'function') {
       st.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
@@ -376,11 +389,15 @@
   }
   const earnBtn = document.getElementById('earn-btn');
   if (earnBtn) earnBtn.addEventListener('click', () => {
-    const list = document.getElementById('ads-list');
-    const show = list.style.display === 'none';
-    list.style.display = show ? 'block' : 'none';
-    earnBtn.textContent = show ? 'বন্ধ করুন' : 'শুরু করুন';
-    if (show) renderAds();
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-ads').classList.add('active');
+    window.scrollTo(0, 0);
+    renderAds();
+  });
+  document.getElementById('ads-back').addEventListener('click', () => {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-task').classList.add('active');
+    window.scrollTo(0, 0);
   });
 
   document.querySelectorAll('[data-claim]').forEach(b => {
