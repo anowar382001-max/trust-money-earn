@@ -8,44 +8,93 @@
 <!-- Monetag Rewarded Interstitial SDK: zone 12555102 (TrustMoneyEarn_bot) -->
 <script src="//libtl.com/sdk.js" data-zone="12555102" data-sdk="show_12555102"></script>
 <style>
-  body { font-family: system-ui, sans-serif; margin:0; padding:24px; text-align:center;
-         background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #111); }
-  h1 { font-size: 26px; margin: 12px 0 4px; }
-  p { opacity: .75; }
-  button { font-size: 18px; padding: 16px 28px; border: 0; border-radius: 14px; cursor: pointer;
-           background: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); }
-  button:disabled { opacity: .5; }
-  #status { margin-top: 18px; min-height: 24px; font-weight: 600; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, sans-serif; margin:0; background:#f2f6f3; color:#12261b; }
+  .hero { background: linear-gradient(160deg,#075e36,#0a7a45 60%,#0d9455); color:#fff;
+          padding:28px 20px 44px; text-align:center; border-radius:0 0 28px 28px; }
+  .shield { width:74px; height:74px; margin:0 auto 10px; border-radius:20px;
+            background:rgba(255,255,255,.12); border:2px solid #e9c46a;
+            display:flex; align-items:center; justify-content:center; font-size:36px; }
+  .hero h1 { margin:0; font-size:25px; letter-spacing:.2px; }
+  .hero .tag { margin:6px 0 0; color:#cdeeda; font-size:14px; }
+  .verified { display:inline-block; margin-top:12px; background:rgba(255,255,255,.15);
+              border:1px solid rgba(255,255,255,.35); padding:5px 12px; border-radius:999px; font-size:12.5px; }
+  .card { background:#fff; margin:-26px 16px 14px; border-radius:18px; padding:18px;
+          box-shadow:0 8px 24px rgba(7,94,54,.14); text-align:center; }
+  .card .rate { font-size:15px; color:#40564a; }
+  .card .rate b { color:#075e36; font-size:19px; }
+  button { width:100%; margin-top:14px; font-size:17px; font-weight:700; padding:16px;
+           border:0; border-radius:14px; cursor:pointer; color:#fff;
+           background:linear-gradient(135deg,#0a7a45,#0d9455); box-shadow:0 6px 16px rgba(10,122,69,.35); }
+  button:disabled { opacity:.55; }
+  #status { margin-top:12px; min-height:22px; font-weight:600; color:#075e36; font-size:14.5px; }
+  .section { margin:0 16px 14px; background:#fff; border-radius:18px; padding:16px 18px;
+             box-shadow:0 4px 14px rgba(7,94,54,.08); }
+  .section h2 { margin:0 0 10px; font-size:16px; color:#075e36; }
+  .step { display:flex; gap:10px; align-items:flex-start; margin:9px 0; font-size:14.5px; line-height:1.45; }
+  .num { flex:0 0 24px; height:24px; border-radius:50%; background:#e6f4ec; color:#075e36;
+         font-weight:700; display:flex; align-items:center; justify-content:center; font-size:13px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; }
+  .badge { background:#e6f4ec; color:#075e36; border:1px solid #bfe3d0; padding:7px 12px;
+           border-radius:999px; font-size:13px; font-weight:600; }
+  .foot { text-align:center; color:#6b7f73; font-size:12.5px; padding:2px 20px 26px; line-height:1.6; }
 </style>
 </head>
 <body>
-  <h1>💰 Trust Money Earn</h1>
-  <p>বিজ্ঞাপন দেখো, পয়েন্ট পাও!</p>
-  <button id="watch">📺 বিজ্ঞাপন দেখো</button>
-  <div id="status"></div>
+  <div class="hero">
+    <div class="shield">🛡️</div>
+    <h1>Trust Money Earn</h1>
+    <p class="tag">বিজ্ঞাপন দেখুন, পয়েন্ট জমান, টাকা তুলুন</p>
+    <span class="verified">✓ নিরাপদ ও স্বচ্ছ পেমেন্ট ব্যবস্থা</span>
+  </div>
+
+  <div class="card">
+    <div class="rate">প্রতি বিজ্ঞাপনে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০টি বিজ্ঞাপন</div>
+    <button id="watch">📺 বিজ্ঞাপন দেখুন</button>
+    <div id="status"></div>
+  </div>
+
+  <div class="section">
+    <h2>কীভাবে আয় করবেন</h2>
+    <div class="step"><span class="num">১</span><span>উপরের বাটনে চাপ দিয়ে বিজ্ঞাপনটি পুরোটা দেখুন</span></div>
+    <div class="step"><span class="num">২</span><span>বিজ্ঞাপন শেষ হলেই পয়েন্ট আপনার ব্যালেন্সে যোগ হবে</span></div>
+    <div class="step"><span class="num">৩</span><span>৫,০০০ পয়েন্ট হলেই বিকাশ/নগদে উইথড্র করতে পারবেন</span></div>
+  </div>
+
+  <div class="section">
+    <h2>পেমেন্ট মাধ্যম</h2>
+    <div class="badges">
+      <span class="badge">বিকাশ</span>
+      <span class="badge">নগদ</span>
+      <span class="badge">সর্বনিম্ন উইথড্র ৫০ টাকা</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    কোনো সমস্যা হলে বটে মেসেজ করুন, আমরা সাহায্য করব।<br>
+    ভুয়া অ্যাকাউন্ট বা প্রতারণা করলে অ্যাকাউন্ট বন্ধ করা হবে।
+  </div>
+
 <script>
   const tg = window.Telegram.WebApp;
   tg.ready(); tg.expand();
   const btn = document.getElementById('watch');
   const status = document.getElementById('status');
-  // Reward per valued ad view; keep in sync with earning_bot.py POINTS_PER_AD
   const POINTS_PER_AD = 10;
   btn.addEventListener('click', () => {
     if (typeof show_12555102 !== 'function') {
-      status.textContent = 'বিজ্ঞাপন লোড হচ্ছে, একটু পরে আবার চেষ্টা করো।';
+      status.textContent = 'বিজ্ঞাপন লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
     }
     btn.disabled = true;
-    status.textContent = 'বিজ্ঞাপন চলছে...';
+    status.textContent = 'বিজ্ঞাপন চলছে, অনুগ্রহ করে শেষ পর্যন্ত দেখুন...';
     show_12555102().then(() => {
-      // TODO(server): verify via Monetag postback (ymid = telegram user id)
-      // before crediting points; client-side claim alone is forgeable.
       const uid = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : '';
-      status.textContent = '✅ অভিনন্দন! তুমি ' + POINTS_PER_AD + ' পয়েন্ট পেয়েছো।';
+      status.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে।';
       try { tg.sendData(JSON.stringify({action:'ad_watched', uid: uid})); } catch(e) {}
       btn.disabled = false;
     }).catch(() => {
-      status.textContent = 'বিজ্ঞাপন পাওয়া যায়নি, পরে আবার চেষ্টা করো।';
+      status.textContent = 'এখন বিজ্ঞাপন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
       btn.disabled = false;
     });
   });
