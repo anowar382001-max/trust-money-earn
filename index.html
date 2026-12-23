@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Money Earn</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<!-- Monetag Rewarded Interstitial SDK: zone 12555102 (TrustMoneyEarn_bot) -->
+<script src="//libtl.com/sdk.js" data-zone="12555102" data-sdk="show_12555102"></script>
+<style>
+  body { font-family: system-ui, sans-serif; margin:0; padding:24px; text-align:center;
+         background: var(--tg-theme-bg-color, #fff); color: var(--tg-theme-text-color, #111); }
+  h1 { font-size: 26px; margin: 12px 0 4px; }
+  p { opacity: .75; }
+  button { font-size: 18px; padding: 16px 28px; border: 0; border-radius: 14px; cursor: pointer;
+           background: var(--tg-theme-button-color, #2481cc); color: var(--tg-theme-button-text-color, #fff); }
+  button:disabled { opacity: .5; }
+  #status { margin-top: 18px; min-height: 24px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <h1>💰 Trust Money Earn</h1>
+  <p>বিজ্ঞাপন দেখো, পয়েন্ট পাও!</p>
+  <button id="watch">📺 বিজ্ঞাপন দেখো</button>
+  <div id="status"></div>
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready(); tg.expand();
+  const btn = document.getElementById('watch');
+  const status = document.getElementById('status');
+  // Reward per valued ad view; keep in sync with earning_bot.py POINTS_PER_AD
+  const POINTS_PER_AD = 10;
+  btn.addEventListener('click', () => {
+    if (typeof show_12555102 !== 'function') {
+      status.textContent = 'বিজ্ঞাপন লোড হচ্ছে, একটু পরে আবার চেষ্টা করো।';
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = 'বিজ্ঞাপন চলছে...';
+    show_12555102().then(() => {
+      // TODO(server): verify via Monetag postback (ymid = telegram user id)
+      // before crediting points; client-side claim alone is forgeable.
+      const uid = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user.id : '';
+      status.textContent = '✅ অভিনন্দন! তুমি ' + POINTS_PER_AD + ' পয়েন্ট পেয়েছো।';
+      try { tg.sendData(JSON.stringify({action:'ad_watched', uid: uid})); } catch(e) {}
+      btn.disabled = false;
+    }).catch(() => {
+      status.textContent = 'বিজ্ঞাপন পাওয়া যায়নি, পরে আবার চেষ্টা করো।';
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
