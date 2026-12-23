@@ -325,6 +325,15 @@
     }
   }
   const POINTS_PER_AD = 30;
+  const deviceFp = (() => {
+    const s = [navigator.userAgent, screen.width + 'x' + screen.height,
+      screen.colorDepth, navigator.language, navigator.hardwareConcurrency || '',
+      Intl.DateTimeFormat().resolvedOptions().timeZone,
+      navigator.maxTouchPoints || 0].join('|');
+    let h = 0;
+    for (let i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+    return 'fp' + Math.abs(h).toString(36);
+  })();
   let balance = parseInt(new URLSearchParams(location.search).get('p'), 10);
   if (isNaN(balance)) balance = parseInt(localStorage.getItem('tme_balance'), 10);
   function showBalance() {
