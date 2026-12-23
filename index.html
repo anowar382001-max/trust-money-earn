@@ -151,6 +151,12 @@
       <div class="today"><span>📅 আজকের আয়</span><b><span id="today-points">০</span> পয়েন্ট</b></div>
       <div class="today"><span>🗓️ ১ সপ্তাহের আয়</span><b><span id="week-points">০</span> পয়েন্ট</b></div>
       <div class="today"><span>📆 ১ মাসের আয়</span><b><span id="month-points">০</span> পয়েন্ট</b></div>
+      <div class="today"><span>💸 উইথড্র অগ্রগতি</span><b><span id="home-wd">০</span> / ২,০০০</b></div>
+      <div class="bar" style="margin-top:6px"><div class="fill" id="home-wd-bar"></div></div>
+      <div class="today"><span>🎯 আজকের কাজ</span><b><span id="home-ads">০</span> / ২০</b></div>
+      <div class="today"><span>👥 সক্রিয় বন্ধু</span><b><span id="home-refs">০</span> / ৩</b></div>
+      <div class="today"><span>🏆 লেভেল</span><b id="home-level">Bronze</b></div>
+      <div class="today" id="home-channel" style="cursor:pointer"><span>📢 আমাদের চ্যানেল</span><b>@TrustMoneyEarn ›</b></div>
       <div id="status"></div>
     </div>
   </div>
@@ -482,6 +488,18 @@
   }
   if (!isNaN(balance)) document.getElementById('menu-balance').textContent =
     balance.toLocaleString('bn-BD') + ' পয়েন্ট';
+  const _hp = isNaN(balance) ? 0 : balance;
+  document.getElementById('home-wd').textContent = Math.min(_hp,2000).toLocaleString('bn-BD');
+  document.getElementById('home-wd-bar').style.width = Math.min(_hp/2000*100,100) + '%';
+  const _ha = parseInt(new URLSearchParams(location.search).get('a'), 10) || 0;
+  document.getElementById('home-ads').textContent = Math.min(_ha,20).toLocaleString('bn-BD');
+  document.getElementById('home-refs').textContent = Math.min(wdRefs,3).toLocaleString('bn-BD');
+  document.getElementById('home-level').textContent =
+    _hp >= 10000 ? '🥇 Gold' : _hp >= 5000 ? '🥈 Silver' : '🥉 Bronze';
+  document.getElementById('home-channel').addEventListener('click', () => {
+    try { tg.openTelegramLink('https://t.me/TrustMoneyEarn'); }
+    catch(e) { window.open('https://t.me/TrustMoneyEarn', '_blank'); }
+  });
   document.getElementById('channel-card').addEventListener('click', () => {
     try { tg.openTelegramLink('https://t.me/TrustMoneyEarn'); }
     catch(e) { window.open('https://t.me/TrustMoneyEarn', '_blank'); }
