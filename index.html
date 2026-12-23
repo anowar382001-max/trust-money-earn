@@ -376,15 +376,20 @@
     b.disabled = true;
     st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
     show_12555102().then(() => {
-      adsDone += 1;
-      localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone);
-      if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
-      st.textContent = '✅ অভিনন্দন! ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে। পরের কাজ খুলেছে।';
-      try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
-      renderAds();
-    }).catch(() => {
-      st.textContent = 'এখন পাওয়া যাচ্ছে না, কিছুক্ষণ পরে আবার চেষ্টা করুন।';
+      st.textContent = '✅ কাজ শেষ! এখন Claim চাপলেই পয়েন্ট পাবেন।';
+      b.textContent = '🎁 Claim';
       b.disabled = false;
+      b.onclick = () => {
+        adsDone += 1;
+        localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone);
+        if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
+        st.textContent = '🎉 ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে। পরের কাজ খুলেছে।';
+        try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
+        renderAds();
+      };
+    }).catch(() => {
+      st.textContent = '⚠️ কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
+      renderAds();
     });
   }
   const earnBtn = document.getElementById('earn-btn');
