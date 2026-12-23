@@ -48,9 +48,9 @@
   .menurow:last-child { border-bottom:0; }
   .page { display:none; } .page.active { display:block; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
-            display:flex; padding:8px 4px calc(8px + env(safe-area-inset-bottom)); z-index:10;
+            display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
-  .tab { flex:1; text-align:center; font-size:11.5px; color:#6b7f73; cursor:pointer; padding:4px 0; border-radius:10px; }
+  .tab { text-align:center; font-size:11.5px; color:#6b7f73; cursor:pointer; padding:4px 0; border-radius:10px; }
   .tab .ic { display:block; font-size:21px; margin-bottom:2px; }
   .tab.active { color:#075e36; font-weight:700; background:#e6f4ec; }
   .tab.home-tab { background:transparent; }
