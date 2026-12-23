@@ -95,6 +95,14 @@
   .field { width:100%; padding:13px 14px; border:2px solid #e2ece5; border-radius:12px;
            font-size:15px; background:#fff; color:#12261b; outline:none; }
   .field:focus { border-color:#0a7a45; }
+  .taskrow { display:flex; align-items:center; gap:12px; padding:14px 0; border-bottom:1px solid #eef3f0; }
+  .taskrow:last-of-type { border-bottom:none; }
+  .tic { width:46px; height:46px; border-radius:14px; background:#e6f4ec; display:flex;
+         align-items:center; justify-content:center; font-size:22px; flex:none; }
+  .tinfo { flex:1; } .tinfo b { display:block; font-size:15px; }
+  .tinfo span { font-size:12.5px; color:#6b7f73; }
+  .claim { background:linear-gradient(135deg,#0a7a45,#0d9455); color:#fff; border:none;
+           padding:10px 14px; border-radius:999px; font-weight:700; font-size:13px; cursor:pointer; flex:none; }
   .tabbar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #e2ece5;
             display:grid; grid-template-columns:repeat(5,1fr); align-items:center; padding:8px 6px calc(8px + env(safe-area-inset-bottom)); z-index:10;
             box-shadow:0 -4px 18px rgba(7,94,54,.10); }
@@ -135,15 +143,28 @@
 
   <!-- TASK -->
   <div class="page" id="page-task">
-    <div class="section" style="margin-top:18px">
-      <h2>🎯 আজকের টাস্ক</h2>
-      <div class="task"><div>🎁 প্রতিদিনের বোনাস<small>প্রতিদিন একবার</small></div>
-        <button class="claim" data-claim="daily">৫০ পয়েন্ট</button></div>
-      <div class="task"><div>💰 আজ ৫ বার আয় করুন<small>শেষ হলে বোনাস</small></div>
-        <button class="claim" data-claim="ads5">১০০ পয়েন্ট</button></div>
-      <div class="task"><div>👥 ১ জন বন্ধুকে আমন্ত্রণ জানান<small>বন্ধু জয়েন করলেই</small></div>
-        <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button></div>
-      <div id="task-status" style="margin-top:10px;font-weight:600;color:#075e36;font-size:14px"></div>
+    <div class="wd-hero">
+      <div style="font-size:44px">🎯</div>
+      <div class="wd-amount" style="font-size:30px">আজকের টাস্ক</div>
+      <div class="wd-sub">টাস্ক শেষ করে বাড়তি পয়েন্ট নিন</div>
+    </div>
+    <div class="section">
+      <div class="taskrow">
+        <div class="tic">🎁</div>
+        <div class="tinfo"><b>ডেইলি বোনাস</b><span>প্রতিদিন একবার নিন</span></div>
+        <button class="claim" data-claim="daily">৫০ পয়েন্ট</button>
+      </div>
+      <div class="taskrow">
+        <div class="tic">📺</div>
+        <div class="tinfo"><b>৫ বার আয় করুন</b><span>আজ ৫ বার শেষ করুন</span></div>
+        <button class="claim" data-claim="ads5">১০০ পয়েন্ট</button>
+      </div>
+      <div class="taskrow">
+        <div class="tic">👥</div>
+        <div class="tinfo"><b>১ জন বন্ধু ডাকুন</b><span>বন্ধু আয় শুরু করলেই</span></div>
+        <button class="claim" data-claim="invite1">৩০০ পয়েন্ট</button>
+      </div>
+      <div id="task-status" style="margin-top:12px;font-weight:600;color:#075e36;font-size:14px;text-align:center"></div>
     </div>
   </div>
 
