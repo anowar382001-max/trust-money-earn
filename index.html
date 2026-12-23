@@ -81,27 +81,12 @@
 
   <!-- HOME -->
   <div class="page active" id="page-home">
-    <div class="hero">
-      <div class="profile">
-        <img id="user-photo" alt="" style="display:none">
-        <div id="user-avatar">👤</div>
-        <div class="pinfo"><div id="user-name">বন্ধু</div><div id="user-id"></div></div>
-      </div>
-      <div class="banner"><span class="bshield">🛡️</span><span class="bname">Trust Money Earn</span></div>
-    </div>
-    <div class="card">
-      <div class="balance"><div class="blabel">💰 আপনার ব্যালেন্স</div>
+    <div class="section" style="margin-top:22px;text-align:center">
+      <div class="balance" style="margin:0">
+        <div class="blabel">💰 আপনার ব্যালেন্স</div>
         <div class="bpoints"><span id="balance-points">—</span> পয়েন্ট</div>
-        <div class="btaka" id="balance-taka"></div></div>
-      <div class="rate">প্রতি বারে <b>১০ পয়েন্ট</b><br>১০০ পয়েন্ট = ১ টাকা · দিনে সর্বোচ্চ ২০ বার</div>
-      <button class="main" id="watch" aria-label="Start">▶️</button>
-      <div id="status"></div>
-    </div>
-    <div class="section">
-      <h2>কীভাবে আয় করবেন</h2>
-      <div class="step"><span class="num">১</span><span>উপরের বাটনে চাপ দিয়ে পুরোটা শেষ করুন</span></div>
-      <div class="step"><span class="num">২</span><span>শেষ হলেই পয়েন্ট আপনার ব্যালেন্সে যোগ হবে</span></div>
-      <div class="step"><span class="num">৩</span><span>৫,০০০ পয়েন্ট হলেই বিকাশ/নগদে উইথড্র করতে পারবেন</span></div>
+        <div class="btaka" id="balance-taka"></div>
+      </div>
     </div>
   </div>
 
@@ -178,8 +163,8 @@
   const uid = tgUser ? tgUser.id : '';
   if (tgUser) {
     const fullName = [tgUser.first_name, tgUser.last_name].filter(Boolean).join(' ');
-    document.getElementById('user-name').textContent = fullName || 'বন্ধু';
-    document.getElementById('user-id').textContent =
+    const un=document.getElementById('user-name'); if(un) un.textContent = fullName || 'বন্ধু';
+    const ui=document.getElementById('user-id'); if(ui) ui.textContent =
       tgUser.username ? '@' + tgUser.username : 'ID: ' + tgUser.id;
     if (tgUser.photo_url) {
       const img = document.getElementById('user-photo');
@@ -212,7 +197,7 @@
 
   const btn = document.getElementById('watch');
   const status = document.getElementById('status');
-  btn.addEventListener('click', () => {
+  if (btn) btn.addEventListener('click', () => {
     if (typeof show_12555102 !== 'function') {
       status.textContent = 'লোড হচ্ছে, একটু পরে আবার চেষ্টা করুন।';
       return;
