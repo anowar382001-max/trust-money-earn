@@ -435,46 +435,14 @@
     }
     b.disabled = true;
     const startedAt = Date.now();
-    st.textContent = 'চলছে, শেষ পর্যন্ত অপেক্ষা করুন...';
-    let ov = document.getElementById('ad-timer');
-    if (!ov) {
-      ov = document.createElement('div'); ov.id = 'ad-timer';
-      ov.style.cssText = 'position:fixed;top:12px;left:50%;transform:translateX(-50%);' +
-        'z-index:2147483647;background:rgba(7,94,54,.95);color:#fff;padding:8px 18px;' +
-        'border-radius:999px;font-weight:700;font-size:15px;pointer-events:none;' +
-        'box-shadow:0 4px 14px rgba(0,0,0,.35)';
-      document.body.appendChild(ov);
-    }
-    ov.style.display = 'block';
-    const timer = setInterval(() => {
-      const left = 30 - Math.floor((Date.now() - startedAt) / 1000);
-      if (left > 0) {
-        b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
-        const o = document.getElementById('ad-timer');
-        if (o) o.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড বাকি — বিজ্ঞাপনে চাপ দেবেন না';
-      } else {
-        clearInterval(timer);
-        const o = document.getElementById('ad-timer');
-        if (o) {
-          o.textContent = '🎁 Claim — পয়েন্ট নিন';
-          o.style.pointerEvents = 'auto';
-          o.style.cursor = 'pointer';
-          o.style.background = 'linear-gradient(135deg,#b8860b,#e9c46a)';
-          o.style.color = '#12261b';
-          o.onclick = () => {
-            adsDone += 1;
-            try { localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone); } catch(e) {}
-            try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
-            setTimeout(() => location.reload(), 600);
-          };
-        }
-      }
-    }, 250);
-    show_12555102({ymid: String(uid || 'guest')}).then(() => {
-      clearInterval(timer);
-      const o=document.getElementById('ad-timer'); if(o) o.style.display='none';
-      if (Date.now() - startedAt < 30000) {
-        st.textContent = '⚠️ পুরো কাজ শেষ হয়নি, Claim আসবে না। আবার চেষ্টা করুন।';
+    const eventId = String(uid || 'guest') + '_' + startedAt;
+    st.textContent = 'বিজ্ঞাপন চলছে, শেষ হলে ✕ চাপ দিয়ে ফিরে আসুন...';
+    b.textContent = '⏳ চলছে...';
+    show_12555102({ymid: eventId}).then((result) => {
+      const watched = Math.floor((Date.now() - startedAt) / 1000);
+      const valued = (result && result.reward_event_type === 'valued') || ((!result || result.reward_event_type === undefined) && watched >= 10);
+      if (!valued) {
+        st.textContent = '⚠️ এই বিজ্ঞাপনটা গণনা হয়নি। আবার চেষ্টা করুন।';
         renderAds();
         return;
       }
@@ -483,15 +451,13 @@
       b.disabled = false;
       b.onclick = () => {
         adsDone += 1;
-        localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone);
+        try { localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone); } catch(e) {}
         if (!isNaN(balance)) { balance += POINTS_PER_AD; showBalance(); }
         st.textContent = '🎉 ' + POINTS_PER_AD + ' পয়েন্ট যোগ হয়েছে। পরের কাজ খুলেছে।';
-        try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
+        try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp, event:eventId})); } catch(e) {}
         renderAds();
       };
     }).catch(() => {
-      clearInterval(timer);
-      const o=document.getElementById('ad-timer'); if(o) o.style.display='none';
       st.textContent = '⚠️ এখন বিজ্ঞাপন পাওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।';
       renderAds();
     });
