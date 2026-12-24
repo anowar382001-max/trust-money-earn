@@ -452,7 +452,23 @@
         b.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড';
         const o = document.getElementById('ad-timer');
         if (o) o.textContent = '⏳ ' + left.toLocaleString('bn-BD') + ' সেকেন্ড বাকি — বিজ্ঞাপনে চাপ দেবেন না';
-      } else clearInterval(timer);
+      } else {
+        clearInterval(timer);
+        const o = document.getElementById('ad-timer');
+        if (o) {
+          o.textContent = '🎁 Claim — পয়েন্ট নিন';
+          o.style.pointerEvents = 'auto';
+          o.style.cursor = 'pointer';
+          o.style.background = 'linear-gradient(135deg,#b8860b,#e9c46a)';
+          o.style.color = '#12261b';
+          o.onclick = () => {
+            adsDone += 1;
+            try { localStorage.setItem('tme_ads_' + new Date().toDateString(), adsDone); } catch(e) {}
+            try { tg.sendData(JSON.stringify({action:'ad_watched', uid:uid, fp:deviceFp})); } catch(e) {}
+            setTimeout(() => location.reload(), 600);
+          };
+        }
+      }
     }, 250);
     show_12555102({ymid: String(uid || 'guest')}).then(() => {
       clearInterval(timer);
