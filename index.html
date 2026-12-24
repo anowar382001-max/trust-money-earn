@@ -312,6 +312,8 @@
 <script>
   const tg = window.Telegram.WebApp;
   tg.ready(); tg.expand();
+  let adsgramController = null;
+  try { if (window.Adsgram) adsgramController = window.Adsgram.init({blockId: '67626'}); } catch(e) {}
   const tgUser = tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
   const _qs = new URLSearchParams(location.search);
   if (_qs.get('n')) {
@@ -439,7 +441,7 @@
     const st2 = st;
     if (window.Adsgram) {
       try {
-        const AdController = window.Adsgram.init({blockId: "67626"});
+        const AdController = adsgramController || window.Adsgram.init({blockId: '67626'});
         st2.textContent = 'বিজ্ঞাপন চলছে, শেষ হলে ✕ চাপ দিয়ে ফিরে আসুন...';
         b.textContent = '⏳ চলছে...';
         AdController.show().then(() => {
